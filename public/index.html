@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>BOT API - ดัชนีราคาผู้บริโภค (CPI)</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { background-color: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; }
+    pre { background: #f5f5f5; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>ดัชนีราคาผู้บริโภค (CPI) จากธนาคารแห่งประเทศไทย</h2>
+  <button onclick="getCPI()">ดึงข้อมูลจาก BOT API</button>
+  <pre id="result">ผลลัพธ์จะแสดงที่นี่...</pre>
+
+  <script>
+    async function getCPI() {
+      const url = "https://apigw1.bot.or.th/bot/public/Stat-ExchangeRate/v2/DAILY_AVG_EXG_RATE/?start_period=2021-10-01&end_period=2021-10-05&currency=USD";
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "X-IBM-Client-Id": "8c8f489e-a183-44a1-bdad-4cfa4c995245"
+          }
+        });
+        if (!res.ok) throw new Error("HTTP error " + res.status);
+        const data = await res.json();
+        document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("result").textContent = "เกิดข้อผิดพลาด: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
